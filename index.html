@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার পোর্টফোলিও</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f172a; --bg2:#111c36; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+    --accent:#6366f1; --accent2:#22d3ee; --border:rgba(148,163,184,.18);
+  }
+  body.light{
+    --bg:#f8fafc; --bg2:#eef2ff; --card:#ffffff; --text:#0f172a; --muted:#475569;
+    --border:rgba(15,23,42,.1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hind Siliguri','Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1050px;margin:0 auto;padding:0 20px}
+
+  /* Navbar */
+  nav{position:fixed;top:0;width:100%;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;font-size:1.3rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--accent2)}
+  #themeBtn{background:var(--card);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+  @media(max-width:700px){.nav-links a{display:none}}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;background:radial-gradient(circle at 20% 20%,rgba(99,102,241,.25),transparent 45%),radial-gradient(circle at 85% 70%,rgba(34,211,238,.18),transparent 45%),var(--bg)}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .hello{color:var(--accent2);font-weight:600;letter-spacing:.5px}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.2;margin:8px 0}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:1.25rem;color:var(--muted);margin-bottom:14px;min-height:1.9rem}
+  .hero p.bio{color:var(--muted);max-width:520px;margin-bottom:26px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:12px 26px;border-radius:999px;font-weight:600;border:2px solid transparent;transition:.25s;cursor:pointer;font-family:inherit;font-size:1rem}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.35)}
+  .btn.primary:hover{transform:translateY(-3px)}
+  .btn.ghost{border-color:var(--accent);color:var(--text);background:transparent}
+  .btn.ghost:hover{background:var(--accent);color:#fff}
+
+  .photo-wrap{display:flex;justify-content:center}
+  .photo{width:min(320px,75vw);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 20px 60px rgba(99,102,241,.4);position:relative}
+  .photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card);display:block}
+  .photo .fallback{display:none;width:100%;height:100%;border-radius:50%;background:var(--card);align-items:center;justify-content:center;font-size:5rem;font-weight:700;color:var(--accent2)}
+  @media(max-width:800px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p.bio{margin:0 auto 26px}.btns{justify-content:center}.photo-wrap{order:-1}}
+
+  /* Sections */
+  section{padding:90px 0}
+  section:nth-of-type(even){background:var(--bg2)}
+  .title{font-size:2rem;font-weight:700;margin-bottom:8px}
+  .title::after{content:"";display:block;width:60px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .sub{color:var(--muted);margin-bottom:40px}
+
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:36px}
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+  .info{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px}
+  .info li{list-style:none;padding:9px 0;border-bottom:1px dashed var(--border);display:flex;justify-content:space-between;gap:10px}
+  .info li:last-child{border:none}
+  .info b{color:var(--accent2);font-weight:600}
+
+  /* Skills */
+  .skill{margin-bottom:20px}
+  .skill-top{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
+  .bar{height:10px;border-radius:99px;background:var(--card);border:1px solid var(--border);overflow:hidden}
+  .bar div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.4s ease}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 50px}
+  @media(max-width:800px){.skills-grid{grid-template-columns:1fr}}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:28px;border-left:3px solid var(--accent)}
+  .t-item{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+  .t-item::before{content:"";position:absolute;left:-39px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--accent2);border:3px solid var(--bg)}
+  .t-date{color:var(--accent2);font-size:.9rem;font-weight:600}
+  .t-item h3{font-size:1.15rem;margin:2px 0}
+  .t-item .place{color:var(--muted);font-size:.95rem}
+  .t-item p{margin-top:6px;color:var(--muted)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:850px){.two-col{grid-template-columns:1fr}}
+  .col-title{font-size:1.3rem;margin-bottom:20px;font-weight:600}
+
+  /* Projects */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;transition:.3s}
+  .card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 16px 40px rgba(99,102,241,.25)}
+  .card .icon{font-size:2rem;margin-bottom:10px}
+  .card h3{margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .tags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .tags span{font-size:.78rem;padding:3px 11px;border-radius:99px;background:rgba(99,102,241,.15);color:var(--accent2)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:30px}
+  .c-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;transition:.3s}
+  .c-box:hover{border-color:var(--accent2);transform:translateY(-4px)}
+  .c-box .i{font-size:1.8rem}
+  .c-box small{color:var(--muted);display:block}
+  form{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;display:grid;gap:14px;max-width:640px;margin:0 auto}
+  input,textarea{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem}
+  input:focus,textarea:focus{outline:2px solid var(--accent)}
+  footer{text-align:center;padding:26px;color:var(--muted);border-top:1px solid var(--border);font-size:.9rem}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:.8s}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">আপনার নাম</a>
+    <div class="nav-links">
+      <a href="#about">পরিচিতি</a>
+      <a href="#skills">দক্ষতা</a>
+      <a href="#resume">জীবনবৃত্তান্ত</a>
+      <a href="#projects">প্রজেক্ট</a>
+      <a href="#contact">যোগাযোগ</a>
+      <button id="themeBtn" title="থিম পরিবর্তন">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="hello">👋 আসসালামু আলাইকুম, আমি</div>
+      <h1><span>আপনার নাম</span></h1>
+      <div class="role" id="typing"></div>
+      <p class="bio">আমি একজন নিবেদিতপ্রাণ পেশাদার। নতুন কিছু শিখতে এবং সুন্দর, কার্যকর সমাধান তৈরি করতে ভালোবাসি। এখানে আমার কাজ ও অভিজ্ঞতার সংক্ষিপ্ত পরিচয় পাবেন।</p>
+      <div class="btns">
+        <a href="#contact" class="btn primary">যোগাযোগ করুন</a>
+        <a href="#resume" class="btn ghost">জীবনবৃত্তান্ত দেখুন</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo">
+        <img alt="আমার ছবি" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" src="data:image/jpeg;base64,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">
+        <div class="fallback">আ</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container reveal">
+    <h2 class="title">আমার সম্পর্কে</h2>
+    <p class="sub">একটু পরিচয় হয়ে যাক</p>
+    <div class="about-grid">
+      <div>
+        <p>এখানে নিজের সম্পর্কে ২–৩ লাইন লিখুন। আপনি কী করেন, কী নিয়ে কাজ করতে ভালোবাসেন, আপনার লক্ষ্য কী এবং কেন অন্যদের থেকে আলাদা — এসব বলতে পারেন।</p>
+        <br>
+        <p>পড়াশোনা ও কাজের পাশাপাশি আমি নতুন প্রযুক্তি শিখতে, বই পড়তে এবং বন্ধুদের সাথে সময় কাটাতে পছন্দ করি।</p>
+      </div>
+      <ul class="info">
+        <li><b>নাম</b><span>আপনার পুরো নাম</span></li>
+        <li><b>বয়স</b><span>২৫ বছর</span></li>
+        <li><b>অবস্থান</b><span>ঢাকা, বাংলাদেশ</span></li>
+        <li><b>ইমেইল</b><span>you@email.com</span></li>
+        <li><b>ভাষা</b><span>বাংলা, English</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <h2 class="title">আমার দক্ষতা</h2>
+    <p class="sub">যে বিষয়গুলোতে আমি পারদর্শী</p>
+    <div class="skills-grid">
+      <div class="skill"><div class="skill-top"><span>HTML & CSS</span><span>90%</span></div><div class="bar"><div data-w="90"></div></div></div>
+      <div class="skill"><div class="skill-top"><span>JavaScript</span><span>75%</span></div><div class="bar"><div data-w="75"></div></div></div>
+      <div class="skill"><div class="skill-top"><span>যোগাযোগ দক্ষতা</span><span>85%</span></div><div class="bar"><div data-w="85"></div></div></div>
+      <div class="skill"><div class="skill-top"><span>গ্রাফিক ডিজাইন</span><span>70%</span></div><div class="bar"><div data-w="70"></div></div></div>
+      <div class="skill"><div class="skill-top"><span>MS Office</span><span>95%</span></div><div class="bar"><div data-w="95"></div></div></div>
+      <div class="skill"><div class="skill-top"><span>টিমওয়ার্ক</span><span>88%</span></div><div class="bar"><div data-w="88"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="container reveal">
+    <h2 class="title">জীবনবৃত্তান্ত</h2>
+    <p class="sub">আমার শিক্ষা ও কাজের অভিজ্ঞতা</p>
+    <div class="two-col">
+      <div>
+        <h3 class="col-title">🎓 শিক্ষা</h3>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-date">২০২০ – ২০২৪</div>
+            <h3>বিএসসি (ডিগ্রির নাম)</h3>
+            <div class="place">বিশ্ববিদ্যালয়ের নাম</div>
+            <p>সিজিপিএ: ৩.৭৫ / ৪.০০</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">২০১৮ – ২০২০</div>
+            <h3>এইচএসসি</h3>
+            <div class="place">কলেজের নাম</div>
+            <p>জিপিএ: ৫.০০</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="col-title">💼 অভিজ্ঞতা</h3>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-date">২০২৪ – বর্তমান</div>
+            <h3>আপনার পদবি</h3>
+            <div class="place">কোম্পানির নাম</div>
+            <p>এখানে আপনার দায়িত্ব ও অর্জনের কথা সংক্ষেপে লিখুন।</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">২০২৩ – ২০২৪</div>
+            <h3>ইন্টার্ন</h3>
+            <div class="place">প্রতিষ্ঠানের নাম</div>
+            <p>যা শিখেছেন বা করেছেন তা লিখুন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:20px">
+      <a href="cv.pdf" download class="btn primary">📄 সিভি ডাউনলোড করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container reveal">
+    <h2 class="title">আমার কাজ</h2>
+    <p class="sub">কিছু উল্লেখযোগ্য প্রজেক্ট</p>
+    <div class="projects">
+      <div class="card"><div class="icon">🛒</div><h3>ই-কমার্স ওয়েবসাইট</h3><p>পণ্য দেখা, কার্টে যোগ করা ও অর্ডার করার সুবিধাসহ একটি অনলাইন শপ।</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div></div>
+      <div class="card"><div class="icon">📱</div><h3>মোবাইল অ্যাপ</h3><p>দৈনন্দিন কাজ ট্র্যাক করার জন্য একটি সহজ ও সুন্দর অ্যাপ।</p><div class="tags"><span>UI/UX</span><span>Figma</span></div></div>
+      <div class="card"><div class="icon">📊</div><h3>ডেটা ড্যাশবোর্ড</h3><p>জটিল তথ্যকে চার্ট ও গ্রাফের মাধ্যমে সহজে বোঝার উপযোগী করা।</p><div class="tags"><span>Excel</span><span>Charts</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container reveal">
+    <h2 class="title">যোগাযোগ</h2>
+    <p class="sub">কাজের জন্য বা শুধু গল্প করতে — লিখুন!</p>
+    <div class="contact-grid">
+      <a class="c-box" href="mailto:you@email.com"><div class="i">✉️</div><b>ইমেইল</b><small>you@email.com</small></a>
+      <a class="c-box" href="tel:+8801XXXXXXXXX"><div class="i">📞</div><b>ফোন</b><small>+৮৮০ ১XXX-XXXXXX</small></a>
+      <a class="c-box" href="#"><div class="i">💼</div><b>LinkedIn</b><small>আপনার প্রোফাইল</small></a>
+      <a class="c-box" href="#"><div class="i">🐙</div><b>GitHub</b><small>আপনার প্রোফাইল</small></a>
+    </div>
+    <form id="mailForm">
+      <input id="fName" placeholder="আপনার
